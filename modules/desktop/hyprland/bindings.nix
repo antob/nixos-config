@@ -333,7 +333,7 @@
         hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("${dm-firefox-profile}"), { description = "Select Firefox profile" })
         hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(tuiTerminal .. " --class=TUI.float.lg -e ${pkgs.impala}/bin/impala"), { description = "WIFI" })
         hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(tuiTerminal .. " --class=TUI.float.lg -e ${getExe pkgs.bluetui}"), { description = "Bluetooth" })
-        hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(tuiTerminal .. " --class=TUI.float.lg -e ${getExe pkgs.bottom}"), { description = "Activity" })
+        hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(tuiTerminal .. " --class=TUI.float.xl -e ${getExe pkgs.bottom}"), { description = "Activity" })
         hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("uwsm app -- ${getExe pkgs.nwg-displays}"), { description = "Displays" })
 
         -- Menus -----------------------------------------------------------------------

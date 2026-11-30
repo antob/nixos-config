@@ -74,6 +74,13 @@
           center = true,
           size = { 1100, 700 },
         })
+        hl.window_rule({
+          name = "floating-window-xl",
+          match = { tag = "floating-window-xl" },
+          float = true,
+          center = true,
+          size = { 1600, 950 },
+        })
 
         hl.window_rule({
           name = "tag-floating-window",
@@ -108,6 +115,11 @@
           name = "tag-floating-window-lg",
           match = { class = "(TUI.float.lg|nwg-displays|X64)" },
           tag = "+floating-window-lg",
+        })
+        hl.window_rule({
+          name = "tag-floating-window-xl",
+          match = { class = "TUI.float.xl" },
+          tag = "+floating-window-xl",
         })
 
         -- Noctalia settings

@@ -244,6 +244,13 @@ in
             open-focused true
           }
           window-rule {
+            match app-id="TUI.float.xl"
+            default-column-width { fixed 1600; }
+            default-window-height { fixed 950; }
+            open-floating true
+            open-focused true
+          }
+          window-rule {
             match title="meet.google.com is sharing a window."
             default-floating-position relative-to="top" x=0 y=0
           }
@@ -374,7 +381,7 @@ in
             Mod+Alt+Return hotkey-overlay-title="Herdr" repeat=false { spawn-sh "${dm-herdr-session}"; }
             Mod+Shift+Slash hotkey-overlay-title="Show hotkey overlay" repeat=false { show-hotkey-overlay; }
             Mod+Shift+W hotkey-overlay-title="Select Firefox profile" repeat=false { spawn-sh "${dm-firefox-profile}"; }
-            Mod+T hotkey-overlay-title="Activity" repeat=false { spawn-sh "${tuiTerminal} --class=TUI.float.lg -e ${lib.getExe pkgs.bottom}"; }
+            Mod+T hotkey-overlay-title="Activity" repeat=false { spawn-sh "${tuiTerminal} --class=TUI.float.xl -e ${lib.getExe pkgs.bottom}"; }
             Mod+W hotkey-overlay-title="Web browser" repeat=false { spawn "firefox"; }
             Mod+Ctrl+E hotkey-overlay-title="Emoji selector" repeat=false { spawn-sh "rofimoji --prompt Emojis --action copy"; }
             Mod+D hotkey-overlay-title="App launcher" repeat=false { spawn-sh "rofi -show drun -show-icons"; }
