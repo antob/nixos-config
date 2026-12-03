@@ -85,6 +85,9 @@
     # Nix VSCode Extensions
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
 
+    # Neovim nightly. Not following nixpkgs, so builds come from the nix-community cache.
+    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
+
     # Simple NixOS Mailserver
     simple-nixos-mailserver = {
       url = "gitlab:simple-nixos-mailserver/nixos-mailserver";

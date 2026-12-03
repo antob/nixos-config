@@ -18,13 +18,11 @@ in
         kitty
         git
         tmux
-        neovim
+        neovim-minimal
       ];
 
       config = {
         home-manager.sharedModules = [ homeManager.shell ];
-
-        antob.neovim.minimal = lib.mkDefault true;
 
         environment = {
           variables = {

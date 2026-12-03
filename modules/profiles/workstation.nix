@@ -28,11 +28,10 @@ in
         hyprland
         keyring
         tailscale
+        neovim
       ];
 
       antob = {
-        neovim.localConfig = true;
-
         git.dirEmails = {
           "~/Projects/obit/" = "tobias.lindholm@oborgen.se";
           "~/Projects/puzzel/" = "tobias.lindholm@puzzel.com";

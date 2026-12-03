@@ -21,8 +21,6 @@ in
       config = {
         home-manager.sharedModules = [ homeManager.common ];
 
-        antob.neovim.minimal = false;
-
         environment = {
           shellAliases = {
             http = "xh";

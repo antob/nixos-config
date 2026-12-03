@@ -25,7 +25,7 @@ in
         git
         tmux
         networking
-        neovim
+        neovim-minimal
       ];
 
       antob.openssh = {
