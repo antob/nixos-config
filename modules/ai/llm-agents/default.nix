@@ -188,7 +188,12 @@ in
           persistence.home.directories = [
             ".pi"
             ".local/share/rtk"
+            ".local/share/pr-review"
+            ".local/share/pr-review-loop"
+            ".local/share/agent-bridge"
             ".local/state/workmux"
+            ".local/state/pcm-dev-board"
+            ".local/state/opac-dev-board"
             ".cache/workmux"
             ".config/Claude"
           ];
