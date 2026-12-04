@@ -108,6 +108,7 @@ in
             "/services/mass"
             "/services/caddy"
             "/services/esphome"
+            "/services/forgejo"
             "/services/freshrss"
             "/services/zeroclaw"
             "/services/roost"
