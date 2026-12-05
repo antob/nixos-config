@@ -35,6 +35,7 @@ in
 
         services.llama-cpp = mkIf cfg.runAsService {
           enable = true;
+          inherit (cfg) package;
           settings = {
             inherit (cfg) host port;
             models-max = 2;
@@ -62,6 +63,20 @@ in
                     batch-size = 2048
                     image-min-tokens = 1120
                     image-max-tokens = 1120
+                  '')
+
+                  (model "qwen4-35B" /* ini */ ''
+                    hf = unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
+                    ctx-size = 262144
+                    temp = 1.0
+                    top-p = 0.95
+                    top-k = 20
+                    min-p = 0.0
+                    load-mode = mmap
+                    lazy-mode = on
+                    override-tensor = per_layer_token_embd=CPU
+                    spec-type = draft-mtp
+                    spec-draft-n-max = 2
                   '')
 
                   (model "zeroclaw" /* ini */ ''

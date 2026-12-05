@@ -58,6 +58,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # llama.cpp - upstream master, for the bleeding edge
+    llama-cpp-src.url = "github:ggml-org/llama.cpp";
+
     # Betterfox
     betterfox = {
       url = "github:HeitorAugustoLN/betterfox-nix";

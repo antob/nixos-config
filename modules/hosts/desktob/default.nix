@@ -43,7 +43,7 @@ in
         };
 
         llama-cpp = {
-          package = pkgs.llama-cpp-vulkan;
+          package = inputs.llama-cpp-src.packages.${pkgs.stdenv.hostPlatform.system}.vulkan;
           runAsService = true;
           host = "0.0.0.0";
           openFirewallInterfaces = [ "wg0" ];
