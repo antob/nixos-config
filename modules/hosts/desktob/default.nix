@@ -48,6 +48,7 @@ in
           host = "0.0.0.0";
           openFirewallInterfaces = [ "wg0" ];
           apiKeyFile = secrets.llama_api_key.path;
+          hfTokenSecret = "hf_token";
         };
 
         # Transcribes the ZeroClaw assistant's Telegram voice notes for hyllan.
@@ -120,6 +121,10 @@ in
       sops.secrets = {
         wg0_private_key.sopsFile = ./secrets.yaml;
         llama_api_key.sopsFile = ./secrets.yaml;
+        hf_token = {
+          sopsFile = ./secrets.yaml;
+          owner = config.antob.user.name;
+        };
         restic_env_file = {
           sopsFile = ../common/secrets.yaml;
         };

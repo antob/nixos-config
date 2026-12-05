@@ -23,16 +23,18 @@ in
         host = mkOpt str "127.0.0.1" "Address the llama-server service listens on.";
         port = mkOpt port 8080 "Port the llama-server service listens on.";
         openFirewallInterfaces = mkOpt (listOf str) [ ] "Interface names on which to open the port.";
+        hfTokenSecret =
+          mkOpt (nullOr str) null
+            "Name of the sops secret holding the HuggingFace token. Exported as HF_TOKEN to the service and the user's shells.";
+        cacheDir =
+          mkOpt str "/var/lib/llama-models"
+            "Model cache shared by the service and the user's manual runs.";
         apiKeyFile =
           mkOpt (nullOr str) null
             "File with the API key clients must send. Passed to the service as a credential.";
       };
 
       config = {
-        environment.systemPackages = [
-          cfg.package
-        ];
-
         services.llama-cpp = mkIf cfg.runAsService {
           enable = true;
           inherit (cfg) package;
@@ -127,10 +129,22 @@ in
           };
         };
 
-        # The service runs as a DynamicUser, so it cannot read the root-owned secret directly.
-        systemd.services.llama-cpp.serviceConfig.LoadCredential = mkIf (
-          cfg.runAsService && cfg.apiKeyFile != null
-        ) [ "api-key:${cfg.apiKeyFile}" ];
+        systemd.services.llama-cpp.serviceConfig = mkIf cfg.runAsService (
+          {
+            # DynamicUser: reaches the shared cache through the llama group.
+            Environment = mkForce [ "LLAMA_CACHE=${cfg.cacheDir}" ];
+            SupplementaryGroups = [ "llama" ];
+            UMask = "0002";
+            ReadWritePaths = [ cfg.cacheDir ];
+          }
+          // optionalAttrs (cfg.hfTokenSecret != null) {
+            EnvironmentFile = config.sops.templates."llama-cpp-hf-token.env".path;
+          }
+          # The DynamicUser cannot read the root-owned secret directly.
+          // optionalAttrs (cfg.apiKeyFile != null) {
+            LoadCredential = [ "api-key:${cfg.apiKeyFile}" ];
+          }
+        );
 
         networking.firewall.interfaces = mkIf (cfg.runAsService && cfg.openFirewallInterfaces != [ ]) (
           listToAttrs (
@@ -141,13 +155,37 @@ in
           )
         );
 
-        # Model downloads (LLAMA_CACHE) would otherwise be repeated on every boot.
-        antob.persistence.directories = mkIf cfg.runAsService [ "/var/cache/private/llama-cpp" ];
+        sops.templates."llama-cpp-hf-token.env" = mkIf (cfg.hfTokenSecret != null) {
+          content = "HF_TOKEN=${config.sops.placeholder.${cfg.hfTokenSecret}}\n";
+        };
 
-        antob.persistence.home.directories = [
-          ".cache/llama.cpp"
-          ".cache/huggingface"
-        ];
+        environment = {
+          systemPackages = [ cfg.package ];
+
+          sessionVariables = {
+            LLAMA_CACHE = cfg.cacheDir;
+            HF_HUB_CACHE = cfg.cacheDir;
+          };
+
+          interactiveShellInit = mkIf (cfg.hfTokenSecret != null) ''
+            if [ -r ${config.sops.secrets.${cfg.hfTokenSecret}.path} ]; then
+              export HF_TOKEN="$(< ${config.sops.secrets.${cfg.hfTokenSecret}.path})"
+            fi
+          '';
+        };
+
+        users.groups.llama = { };
+
+        systemd.tmpfiles.rules = [ "d ${cfg.cacheDir} 2775 root llama - -" ];
+
+        antob = {
+          user.extraGroups = [ "llama" ];
+
+          # Model downloads would otherwise be repeated on every boot.
+          persistence.directories = [
+            cfg.cacheDir
+          ];
+        };
       };
     };
 
