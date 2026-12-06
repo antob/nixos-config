@@ -97,7 +97,7 @@ in
       ];
 
       environment.systemPackages = with pkgs; [
-        nvtopPackages.amd
+        nvtop
         mesa-demos
         rocmPackages.rocminfo
         s-tui
