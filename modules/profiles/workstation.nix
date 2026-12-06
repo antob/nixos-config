@@ -63,6 +63,9 @@ in
         };
       };
 
+      # Run generic Linux binaries.
+      programs.nix-ld.enable = true;
+
       # Sops secrets; each host adds its own wg0_private_key sopsFile
       sops = {
         defaultSopsFile = ../hosts/common/workstation-secrets.yaml;
