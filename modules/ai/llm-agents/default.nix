@@ -1,5 +1,6 @@
 { inputs, config, ... }:
 let
+  inherit (config.flake.lib) mkOpt;
   inherit (config.aspects) homeManager nixos;
 in
 {
@@ -157,6 +158,12 @@ in
         worktrunk
       ];
 
+      options.antob.llm-agents = with types; {
+        claudeDesktopProfiles =
+          mkOpt (listOf str) [ ]
+            "Claude Code profiles under ~/.config/claude/profiles that get their own Claude Desktop launcher.";
+      };
+
       config = {
         home-manager.sharedModules = [ homeManager.llm-agents ];
 
@@ -196,6 +203,8 @@ in
             ".local/state/opac-dev-board"
             ".cache/workmux"
             ".config/Claude"
+            # Per-profile Desktop data, kept out of the Syncthing-shared ~/.config/claude
+            ".config/claude-desktop"
           ];
         };
 
@@ -257,8 +266,44 @@ in
     };
 
   flake.modules.homeManager.llm-agents =
-    { config, lib, ... }:
     {
+      config,
+      lib,
+      pkgs,
+      osConfig,
+      ...
+    }:
+    let
+      claudeDesktopProfile = pkgs.writeShellScriptBin "claude-desktop-profile" ''
+        set -eu
+        p="$1"
+        shift
+        dir="${config.xdg.configHome}/claude-desktop/$p"
+        export CLAUDE_CONFIG_DIR="${config.xdg.configHome}/claude/profiles/$p"
+        mkdir -p "$dir"
+        # Packaged builds drop CLAUDE_USER_DATA_DIR, so use Chromium's switch
+        exec claude-desktop --user-data-dir="$dir" "$@"
+      '';
+      profiles = osConfig.antob.llm-agents.claudeDesktopProfiles;
+    in
+    {
+      home.packages = lib.optional (profiles != [ ]) claudeDesktopProfile;
+
+      xdg.desktopEntries = lib.listToAttrs (
+        map (p: {
+          name = "claude-desktop-${p}";
+          value = {
+            name = "Claude (${p})";
+            exec = "${claudeDesktopProfile}/bin/claude-desktop-profile ${p} %U";
+            icon = "claude-desktop";
+            categories = [
+              "Utility"
+              "Development"
+            ];
+          };
+        }) profiles
+      );
+
       programs.git.settings.gpg.ssh.allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
       xdg.configFile."git/allowed_signers".text = ''
         tobias.lindholm@antob.se ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILw/NZaQAbkoZM/bHDzb3PHJmFYuDU2SkN8XkRvr/I+Y agent

@@ -37,6 +37,11 @@ in
           "~/Projects/puzzel/" = "tobias.lindholm@puzzel.com";
         };
 
+        llm-agents.claudeDesktopProfiles = [
+          "puzzel"
+          "obit"
+        ];
+
         podman = {
           storageDriver = "btrfs";
         };
