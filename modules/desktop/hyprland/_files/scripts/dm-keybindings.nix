@@ -84,9 +84,51 @@ pkgs.writeShellScriptBin "dm-keybindings" ''
   }'
   }
 
-  dynamic_bindings | \
-    sort -u | \
-    parse_bindings | \
+  # Static tmux bindings from modules/terminals/tmux (not visible to hyprctl).
+  # Format: keys :: action
+  tmux_bindings() {
+    awk -F' :: ' '{ printf "%s\t%-35s → %s\n", "tmux: " $2, $1, "tmux: " $2 }' <<'EOF'
+Ctrl+A, | :: Split pane vertically
+Ctrl+A, \ :: Split pane horizontally
+Ctrl+A, Down :: Split within column, down
+Ctrl+A, Right :: Split within column, right
+Ctrl+A, Shift+Left :: Swap column left (repeatable)
+Ctrl+A, Shift+Right :: Swap column right (repeatable)
+Ctrl+A, { :: Swap pane with previous
+Ctrl+A, } :: Swap pane with next
+Ctrl+A, Ctrl+O :: Rotate panes in window
+Ctrl+A, ! :: Break pane into its own window
+Ctrl+A, Ctrl+S :: Session picker (sesh)
+Ctrl+A, Ctrl+R :: Reload tmux config
+Ctrl+A, Ctrl+A :: Send literal prefix
+Ctrl+A, Tab :: Extrakto popup
+Ctrl+A, S :: Resurrect save
+Ctrl+A, R :: Resurrect restore
+Ctrl+A, F :: tmux-fzf menu
+Ctrl+Shift+Enter :: New column right of this pane
+Ctrl+Shift+L :: Next layout
+Ctrl+Shift+M :: Toggle pane zoom
+Ctrl+Shift+T :: New window (current directory)
+Ctrl+Shift+[ :: Previous window
+Ctrl+Shift+] :: Next window
+Ctrl+Shift+Alt+[ :: Move window left
+Ctrl+Shift+Alt+] :: Move window right
+Ctrl+Shift+Left/Right/Up/Down :: Focus pane in direction (zoomed)
+Alt+1 .. Alt+9 :: Focus pane by index; active pane goes to last pane
+Ctrl+T :: Workmux dashboard popup
+Ctrl+E :: Workmux sidebar toggle
+Alt+J / Alt+K :: Workmux sidebar next / previous agent
+Shift+Enter :: Send Shift+Enter to application
+Double-click :: Select word and copy
+Triple-click :: Select line and copy
+Drag :: Select and copy
+Copy mode, v :: Begin selection
+Copy mode, Ctrl+V :: Toggle rectangle selection
+Copy mode, y :: Copy selection
+EOF
+  }
+
+  { dynamic_bindings | sort -u | parse_bindings; tmux_bindings; } | \
     sort -f -t $'\t' -k1,1 | \
     cut -f2- | \
     ${pkgs.rofi}/bin/rofi -dmenu -theme xl -theme-str 'listview { lines: 16; }' -p 'Keybindings'
