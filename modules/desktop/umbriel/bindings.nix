@@ -162,7 +162,7 @@
             "Mod+Return" = once "spawn ${kitty} tmux-attach-unused";
             "Mod+Shift+Return" = once "spawn ${kitty}";
             "Mod+Alt+Return" = once "spawn ${dm-herdr-session}";
-            "Mod+E" = once "spawn nautilus --new-window";
+            "Mod+E" = once "spawn luciole";
             "Mod+W" = once "spawn firefox";
             "Mod+Shift+W" = once "spawn ${dm-firefox-profile}";
             "Mod+N" = once "spawn ${tuiTerminal} --class=TUI.float.lg -e ${pkgs.impala}/bin/impala";

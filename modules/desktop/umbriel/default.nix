@@ -17,6 +17,7 @@ in
       ]
       ++ (with nixos; [
         gtk
+        luciole
         nautilus
         noctalia
         rofi

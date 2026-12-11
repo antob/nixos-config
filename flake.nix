@@ -106,6 +106,9 @@
     # Umbriel - Wayland compositor. The cachix branch is the last commit cached on noctalia.cachix.org.
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
+    # Luciole - File manager. The cachix branch is the last commit cached on noctalia.cachix.org.
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+
     # Bubblewrap-based sandboxing utilities
     jail-nix.url = "sourcehut:~alexdavid/jail.nix";
 

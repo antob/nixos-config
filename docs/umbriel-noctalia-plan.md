@@ -43,9 +43,9 @@ flake for all hosts, global named workspaces 1..9, Umbriel started from tty2.
       to actually run 5.7.0.
 - [x] Phase 2: session runs on laptob tty2. Only state is `~/.cache/umbriel/umbriel.log`,
       nothing to persist.
-- [ ] Phase 3 edited, laptob and desktob evaluate, config validates (106 binds), scripts
-      pass shellcheck. Waiting for build and test.
-- [ ] Phase 4
+- [x] Phase 3: tested on laptob, committed with phases 1 and 2 on `umbriel-noctalia`.
+      Polkit prompts in Umbriel are untested without Hyprland logged in (deferred).
+- [x] Phase 4: Luciole tested on laptob under Umbriel (Mod+E, theme, file picker).
 
 ## Decisions (recommendation first)
 
@@ -222,14 +222,22 @@ after phase 2 once the IPC output is visible.
 
 ### Phase 4: Luciole
 
-- `flake.nix`: `luciole = { url = "github:noctalia-dev/luciole"; inputs.nixpkgs.follows = "nixpkgs"; };`
-- New aspect `modules/desktop/addons/luciole.nix`: import
-  `inputs.luciole.nixosModules.default`, `programs.luciole.enable = true`, persist
-  `.config/luciole`. `services.gvfs.enable` is already set in the `desktop` profile.
-- Import it from the `umbriel` aspect first; switch Mod+E there. Making it the portal
-  file picker and the `inode/directory` default is a separate later step.
-- Noctalia 5.7 ships a Luciole template (dark and light), so Luciole can follow the
-  Stylix palette through Noctalia's templates instead of its own colours.
+- `flake.nix`: `luciole.url = "github:noctalia-dev/luciole/cachix"` without `follows`;
+  Luciole is on noctalia.cachix.org too (the plan first assumed no cache).
+- New aspect `modules/desktop/addons/luciole.nix`: `inputs.luciole.nixosModules.default`,
+  `programs.luciole.enable = true`, persists `.config/luciole` (GUI `settings.toml`,
+  template `colors.toml`) and `.local/state/luciole` (sidebar, per-folder views).
+  GTK bookmarks (`.config/gtk-3.0`) are persisted by the `nautilus` aspect;
+  `services.gvfs.enable` comes from the `desktop` profile.
+- Theming: the HM half writes `~/.config/noctalia/luciole.toml` enabling Noctalia's
+  built-in `luciole` template, which renders the Stylix palette to
+  `~/.config/luciole/colors.toml`.
+- File picker: the package is added to `xdg.portal.extraPortals`.
+  `umbriel-portals.conf` already prefers `FileChooser=luciole;gtk`, so Umbriel uses it;
+  Hyprland's `portals.conf` does not list it and is unchanged.
+- Umbriel: imports `luciole`, Mod+E opens Luciole, window rules make
+  `dev.noctalia.luciole` opaque and float `dev.noctalia.luciole-chooser` at 1100x700.
+- Left for later: `inode/directory` default and Hyprland's Mod+E.
 
 ## Noctalia 5.7 review
 

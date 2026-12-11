@@ -23,7 +23,7 @@
           {
             match.app_id = [
               "^(zoom|vlc|mpv|com.github.PintaProject.Pinta|imv|org.gnome.NautilusPreviewer|X64)$"
-              "^(firefox|Alacritty|org.gnome.Nautilus)$"
+              "^(firefox|Alacritty|org.gnome.Nautilus|dev.noctalia.luciole)$"
               "^(gamescope|steam_app_.*)$"
             ];
             opacity = 1.0;
@@ -68,6 +68,8 @@
 
           # Noctalia settings
           ({ match.app_id = "^dev.noctalia.Noctalia$"; } // floating 1080 960)
+          # Luciole's file picker for other apps (portal FileChooser)
+          ({ match.app_id = "^dev.noctalia.luciole-chooser$"; } // floating 1100 700)
           # Umbriel's own dialogs
           ({ match.app_id = "^dev.noctalia.UmbrielSharePicker$"; } // floating 800 600)
           ({ match.app_id = "^dev.noctalia.UmbrielShortcuts$"; } // floating 940 640)
