@@ -53,20 +53,6 @@ in
               in
               pkgs.writeText "preset.ini" (
                 concatStringsSep "\n" [
-                  (model "qwen3.6-35B" /* ini */ ''
-                    hf = unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL
-                    ctx-size = 262144
-                    temp = 0.6
-                    top-p = 0.95
-                    top-k = 20
-                    min-p = 0.00
-                    flash-attn = on
-                    ubatch-size = 2048
-                    batch-size = 2048
-                    image-min-tokens = 1120
-                    image-max-tokens = 1120
-                  '')
-
                   (model "qwen4-35B" /* ini */ ''
                     hf = unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
                     ctx-size = 262144
@@ -78,11 +64,11 @@ in
                     lazy-mode = on
                     override-tensor = per_layer_token_embd=CPU
                     spec-type = draft-mtp
-                    spec-draft-n-max = 2
+                    spec-draft-n-max = 3
                   '')
 
                   (model "zeroclaw" /* ini */ ''
-                    hf = unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL
+                    hf = unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
                     ctx-size = 32768
                     parallel = 1
                     n-predict = 2048
@@ -91,19 +77,14 @@ in
                     top-k = 20
                     min-p = 0.00
                     presence-penalty = 1.5
-                    flash-attn = on
                     reasoning = off
                     no-mmproj = true
-                    chat-template-file = ${./_files/zeroclaw-qwen3.6.jinja}
-                  '')
-
-                  (model "gemma4-26B" /* ini */ ''
-                    hf = unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_XL
-                    ctx-size = 262144
-                    temp = 1
-                    top-p = 0.95
-                    top-k = 64
-                    reasoning = on
+                    load-mode = mmap
+                    lazy-mode = on
+                    override-tensor = per_layer_token_embd=CPU
+                    spec-type = draft-mtp
+                    spec-draft-n-max = 3
+                    chat-template-file = ${./_files/zeroclaw-qwen4.jinja}
                   '')
 
                   (model "ornith-1.0-35B" /* ini */ ''
