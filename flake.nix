@@ -100,6 +100,12 @@
     # Monique - Graphical monitor configurator
     monique.url = "github:ToRvaLDz/monique";
 
+    # Noctalia - Desktop shell. Not following nixpkgs, so builds come from noctalia.cachix.org.
+    noctalia.url = "github:noctalia-dev/noctalia";
+
+    # Umbriel - Wayland compositor. The cachix branch is the last commit cached on noctalia.cachix.org.
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+
     # Bubblewrap-based sandboxing utilities
     jail-nix.url = "sourcehut:~alexdavid/jail.nix";
 
