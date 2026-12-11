@@ -289,57 +289,60 @@ in
     {
       home.packages = lib.optional (profiles != [ ]) claudeDesktopProfile;
 
-      xdg.desktopEntries = lib.listToAttrs (
-        map (p: {
-          name = "claude-desktop-${p}";
-          value = {
-            name = "Claude (${p})";
-            exec = "${claudeDesktopProfile}/bin/claude-desktop-profile ${p} %U";
-            icon = "claude-desktop";
-            categories = [
-              "Utility"
-              "Development"
-            ];
-          };
-        }) profiles
-      );
+      xdg = {
+        desktopEntries = lib.listToAttrs (
+          map (p: {
+            name = "claude-desktop-${p}";
+            value = {
+              name = "Claude (${p})";
+              exec = "${claudeDesktopProfile}/bin/claude-desktop-profile ${p} %U";
+              icon = "claude-desktop";
+              categories = [
+                "Utility"
+                "Development"
+              ];
+            };
+          }) profiles
+        );
+
+        configFile."git/allowed_signers".text = ''
+          tobias.lindholm@antob.se ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILw/NZaQAbkoZM/bHDzb3PHJmFYuDU2SkN8XkRvr/I+Y agent
+        '';
+
+        configFile."workmux/config.yaml".text = /* yaml */ ''
+          nerdfont: true
+          status_icons:
+            waiting: "󰭹"
+            done: "󰗠"
+          status_format: false
+          agent: "pi"
+          auto_name:
+            command: "pi -p"
+            model: "openrouter/openai/gpt-4o-mini"
+          panes:
+           - focus: true
+           - focus: false
+             split: horizontal
+          files:
+            copy:
+              - .envrc
+              - .envrc.local
+              - .env
+            symlink:
+              - node_modules
+              - .devenv
+              - .venv
+          post_create:
+            - direnv allow
+            - direnv exec . true
+          auto_update_check: false
+          sidebar:
+            width: 40
+            sort: window
+        '';
+      };
 
       programs.git.settings.gpg.ssh.allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
-      xdg.configFile."git/allowed_signers".text = ''
-        tobias.lindholm@antob.se ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILw/NZaQAbkoZM/bHDzb3PHJmFYuDU2SkN8XkRvr/I+Y agent
-      '';
-
-      xdg.configFile."workmux/config.yaml".text = /* yaml */ ''
-        nerdfont: true
-        status_icons:
-          waiting: "󰭹"
-          done: "󰗠"
-        status_format: false
-        agent: "pi"
-        auto_name:
-          command: "pi -p"
-          model: "openrouter/openai/gpt-4o-mini"
-        panes:
-         - focus: true
-         - focus: false
-           split: horizontal
-        files:
-          copy:
-            - .envrc
-            - .envrc.local
-            - .env
-          symlink:
-            - node_modules
-            - .devenv
-            - .venv
-        post_create:
-          - direnv allow
-          - direnv exec . true
-        auto_update_check: false
-        sidebar:
-          width: 40
-          sort: window
-      '';
     };
 
 }
