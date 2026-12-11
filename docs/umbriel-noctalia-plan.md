@@ -134,7 +134,8 @@ Done in `modules/desktop/umbriel/bindings.nix` plus scripts in
   `$XDG_RUNTIME_DIR/umbriel-scratchpad-last`. Mod+Left/Right go through it, so every
   plain focus move costs one `umbriel windows --json` call. (First version used two
   pads; switching flashed the backdrop.)
-- `cmd-umbriel-pop-out`: Mod+O, uses fractions 0.68 x 0.7 (no pixel size action).
+- Pop-out (`cmd-umbriel-pop-out`) was dropped: Mod+V already floats, and Mod+O now
+  opens the workspace overview (`overview-toggle`).
 - `cmd-umbriel-swap-workspace ±1`: Mod+Alt+Page_Up/Down via `workspace-swap`.
 - A third scratchpad `hidden` swallows the browsers' sharing indicator windows.
 - `cmd-peek-bar` now lives in `modules/desktop/_scripts/cmd-peek-bar.nix` (copy of the
@@ -198,10 +199,7 @@ Direct equivalents:
 
 Approximations (need a small `umbriel msg` script or a different behaviour):
 
-- Mod+O pop out (float, 1300x900, center, pin): script running
-  `window-toggle-floating`, `window-set-primary-extent`/`secondary`, `window-center`,
-  `window-toggle-pinned`. Umbriel's own Mod+O (overview) moves elsewhere; the top-left
-  hot corner already opens it.
+- Mod+O pop out (float, 1300x900, center, pin): dropped, see above.
 - Mod+Tab / Shift+Tab (wrap-around column focus): `window-focus-next/previous`.
 - Mod+period (expel): `window-consume-or-expel-right`.
 - Mod+G (group toggle): `column-toggle-tabbed`. Mod+Ctrl+Shift+Left/Right (into group):
@@ -237,7 +235,59 @@ after phase 2 once the IPC output is visible.
   Hyprland's `portals.conf` does not list it and is unchanged.
 - Umbriel: imports `luciole`, Mod+E opens Luciole, window rules make
   `dev.noctalia.luciole` opaque and float `dev.noctalia.luciole-chooser` at 1100x700.
-- Left for later: `inode/directory` default and Hyprland's Mod+E.
+- Left for later: `inode/directory` default and Hyprland's Mod+E (done, see below).
+
+### Phase 5: Umbriel as the workstation desktop, Luciole default
+
+- The `workstation` profile imports `umbriel` instead of `hyprland`, so desktob and
+  laptob both run Umbriel. A host's compositor is whichever aspect it imports; each
+  aspect starts itself from the tty1 login shell. Import only one: both add the tty1
+  getty autologin override and a start snippet.
+- Moved from the Hyprland aspect into the Umbriel aspect: the getty autologin
+  override, `NIXOS_OZONE_WL` and `QT_QPA_PLATFORMTHEME` in `antob.system.env`, the
+  tools (sushi, impala, bluetui, wiremix, pamixer, libqalculate, ...), the dconf
+  interface settings and `hyprtoolkit.conf` (themes the hyprpolkitagent dialog).
+  Left out: nwg-displays, uwsm and its env files, xdg-desktop-portal-gnome.
+- `antob.umbriel.lockEnabled` replaces `antob.hyprland.lockEnabled` (desktob sets it
+  to false). Without uwsm, `antob.rofi.launchPrefix` is empty.
+- tty1 runs `exec start-umbriel`. `start-umbriel` re-enters a login shell
+  (`$SHELL -l -c`) with `UMBRIEL_LOGIN_REENTRY=1` to load the profile; the snippet
+  skips that shell.
+- desktob has no `antob.umbriel.outputs` yet, so its monitors use Umbriel's dynamic
+  workspaces until its outputs are added (copy them from its nwg-displays
+  `~/.config/hypr/monitors.lua`).
+- Luciole is the `inode/directory` default (HM `xdg.mimeApps`). The Hyprland aspect
+  imports `luciole` too, Mod+E runs `uwsm app -- luciole` and its opaque-apps rule
+  includes `dev.noctalia.luciole`.
+- With Hyprland no longer logged in, the tty1 Umbriel session is the display session,
+  so the deferred polkit check in Umbriel can be done now.
+- Display management: Mod+Shift+P opens wdisplays (wlr-output-management, app ID `wdisplays`, floats at
+  1100x700). Its changes last until Umbriel restarts or an output setting in the config
+  changes.
+- Display layouts: kanshi (`modules/desktop/umbriel/displays.nix`, on
+  `graphical-session.target`) applies the first profile whose monitors match the
+  connected set. Mode, position and scale live only there; `antob.umbriel.outputs`
+  keeps Umbriel-only settings (global workspaces, extent fraction), so the two don't
+  fight. Profiles:
+  - From Nix: `antob.umbriel.displayProfiles` (laptob: `laptop`, `desk` with the Dell
+    matched by identity `Dell Inc. AW3926QW 5WCR7K4`, so any port works).
+  - Saved: wdisplays' "Save to kanshi Config" (on via dconf) makes Apply write the
+    layout to `~/.local/state/kanshi/profiles` (persisted, `WDISPLAYS_KANSHI_CONFIG`
+    in Umbriel's environment) and reload kanshi. It updates the saved profile for the
+    connected monitors or adds an unnamed one. That file is included before the Nix
+    profiles, so a saved layout wins. To go back to a Nix profile, delete its block
+    from the file and `systemctl --user reload kanshi`.
+  - No match (unknown set): kanshi does nothing, Umbriel places new outputs to the
+    right. No centre-above script.
+- Dropped: a lid-sync hook per profile (a profile applied while the lid is closed
+  turns the panel back on until the lid is next opened and closed), and the
+  Mod+Ctrl+P save / Mod+Ctrl+Shift+P forget scripts.
+- The kanshi unit creates the saved-profiles file before start and reload: kanshi
+  refuses to load a config whose include is missing.
+- Lid: `antob.umbriel.lidOutput` (laptob: `eDP-1`) sets `[events] lid_close` /
+  `lid_open` to `umbriel msg output-disable/enable`. Docked, logind ignores the lid
+  (`HandleLidSwitchDocked` default) and the panel's windows move to the external
+  monitor; undocked, the lid still suspends (`suspend-then-hibernate`).
 
 ## Noctalia 5.7 review
 
