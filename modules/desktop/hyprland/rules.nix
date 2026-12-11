@@ -42,7 +42,7 @@
         })
         hl.window_rule({
           name = "opaque-apps",
-          match = { class = "^(firefox|Alacritty|org.gnome.Nautilus)$" },
+          match = { class = "^(firefox|Alacritty|org.gnome.Nautilus|dev.noctalia.luciole)$" },
           opacity = "1 1",
         })
 

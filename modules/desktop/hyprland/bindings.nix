@@ -316,7 +316,7 @@
         hl.bind(mainMod .. " + Escape", function()
           if overviewOpen() then closeOverview() else hideScratchpad() end
         end, { description = "Hide scratchpad" })
-        hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("uwsm app -- nautilus --new-window"), { description = "File manager" })
+        hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("uwsm app -- luciole"), { description = "File manager" })
         hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser), { description = "Web browser" })
         hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("${dm-firefox-profile}"), { description = "Select Firefox profile" })
         hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(tuiTerminal .. " --class=TUI.float.lg -e ${pkgs.impala}/bin/impala"), { description = "WIFI" })

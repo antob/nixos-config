@@ -26,6 +26,8 @@ in
   flake.modules.homeManager.luciole =
     { osConfig, lib, ... }:
     {
+      xdg.mimeApps.defaultApplications."inode/directory" = [ "dev.noctalia.luciole.desktop" ];
+
       # Noctalia renders its palette to ~/.config/luciole/colors.toml
       xdg.configFile."noctalia/luciole.toml" = lib.mkIf (osConfig.programs.noctalia.enable or false) {
         text = /* toml */ ''

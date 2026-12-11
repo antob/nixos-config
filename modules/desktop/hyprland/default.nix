@@ -16,6 +16,7 @@ in
     {
       imports = with nixos; [
         gtk
+        luciole
         nautilus
         noctalia
         rofi
