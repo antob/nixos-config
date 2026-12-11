@@ -141,6 +141,8 @@ in
         };
       };
 
+      # Registers for the user's display session whichever session is the display, unlike
+      # Noctalia's agent; keep Noctalia's `shell.polkit_agent` off.
       services.hyprpolkitagent.enable = true;
 
       # Border colours come from Stylix; keep the cyan accent on the active border.

@@ -1,60 +1,25 @@
-{ config, ... }:
+{ inputs, config, ... }:
 let
-  inherit (config.aspects) homeManager nixos;
+  inherit (config.aspects) homeManager;
   inherit (config.flake.lib) mixColors;
 in
 {
-  flake.modules.nixos.noctalia =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
+  flake.modules.nixos.noctalia = {
+    imports = [ inputs.noctalia.nixosModules.default ];
 
-    with lib;
-    {
-      imports = [ nixos.swappy ];
+    home-manager.sharedModules = [ homeManager.noctalia ];
 
-      config = mkMerge [
-        { home-manager.sharedModules = [ homeManager.noctalia ]; }
+    programs.noctalia.enable = true;
 
-        {
-          programs.noctalia = {
-            enable = true;
-          };
-
-          environment.systemPackages = with pkgs; [
-            grim
-            slurp
-            # wf-recorder
-            wl-clipboard
-            hyprpicker
-            tesseract
-            imagemagick
-            zbar
-            curl
-            translate-shell
-            wl-screenrec
-            ffmpeg
-            # gifski
-            jq
-          ];
-          antob = {
-
-            persistence.home.directories = [
-              ".local/state/noctalia"
-            ];
-
-          };
-        }
-
-        (mkIf (config.antob ? networkd-vpn) {
-          # Local plugins in the data dir take precedence over every plugin source.
-          # Enable once with `noctalia msg plugins enable antob/vpn-status`.
-        })
+    nix.settings = {
+      substituters = [ "https://noctalia.cachix.org" ];
+      trusted-public-keys = [
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       ];
     };
+
+    antob.persistence.home.directories = [ ".local/state/noctalia" ];
+  };
 
   flake.modules.homeManager.noctalia =
     {
@@ -93,6 +58,8 @@ in
             '';
           };
         }
+        # Local plugins in the data dir take precedence over every plugin source.
+        # Enable once with `noctalia msg plugins enable antob/vpn-status`.
         (lib.mkIf (osConfig.antob ? networkd-vpn) {
           xdg.dataFile = {
             "noctalia/plugins/vpn-status" = {

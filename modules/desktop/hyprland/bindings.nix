@@ -110,6 +110,7 @@
         }
         hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(ipc .. "caffeine-toggle"), { description = "Toggle locking on idle" })
         hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold"), { description = "Window switcher" })
+        hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold reverse"), { description = "Window switcher (reverse)" })
         -- Release bind on the bare key fires only when Super was not part of a combo.
         hl.bind("Super_L", hl.dsp.exec_cmd("${cmd-peek-bar}"), { release = true, description = "Peek bar" })
 
@@ -341,7 +342,7 @@
           hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("voxtype record start"), { description = "Start voice dictation" })
           hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("voxtype record stop"), { release = true, description = "Stop voice dictation" })
         ''}
-        hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("pkill hyprpicker || ${getExe pkgs.hyprpicker} -a"), { description = "Color picker" })
+        hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(ipc .. "color-pick"), { description = "Color picker" })
       '';
     };
 }
