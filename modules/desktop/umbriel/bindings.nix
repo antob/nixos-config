@@ -46,7 +46,6 @@
         inherit pad;
         members = scratchpadApps;
       };
-      cmd-pop-out = script ./_files/scripts/cmd-umbriel-pop-out.nix { };
       cmd-swap-workspace = script ./_files/scripts/cmd-umbriel-swap-workspace.nix { };
 
       once = action: {
@@ -85,7 +84,9 @@
     {
       # Ported from hyprland/bindings.nix and bindings-layout.nix. Not ported:
       # Mod+Alt+O (monocle), Mod+BackSpace (swap with master), Ctrl+grave (scratchpad
-      # overview), Mod+Shift+P (nwg-displays). Mod+drag and Mod+right-drag are built in.
+      # overview), Mod+O pop-out (Mod+V floats; Mod+O opens the workspace overview
+      # instead). Mod+Shift+P opens wdisplays instead of nwg-displays. Mod+drag and
+      # Mod+right-drag are built in.
       programs.umbriel.settings = {
         scratchpad = [
           {
@@ -134,7 +135,7 @@
             "Mod+Comma" = once "${ipc} settings-toggle";
             "Mod+X" = once "${ipc} panel-open session";
             "Mod+L" = once (
-              if osConfig.antob.hyprland.lockEnabled or true then
+              if osConfig.antob.umbriel.lockEnabled then
                 "${ipc} session lock"
               else
                 # Delayed so the release of the keys themselves does not wake the screen again
@@ -168,6 +169,8 @@
             "Mod+N" = once "spawn ${tuiTerminal} --class=TUI.float.lg -e ${pkgs.impala}/bin/impala";
             "Mod+B" = once "spawn ${tuiTerminal} --class=TUI.float.lg -e ${getExe pkgs.bluetui}";
             "Mod+T" = once "spawn ${tuiTerminal} --class=TUI.float.xl -e ${getExe pkgs.bottom}";
+            # Apply also saves the layout as a kanshi profile (see displays.nix)
+            "Mod+Shift+P" = once "spawn ${getExe pkgs.wdisplays}";
 
             # Scratchpads: Mod+grave toggles the last used one, Mod+Left/Right
             # step between them while one is open
@@ -195,7 +198,7 @@
             "Mod+V" = once "window-toggle-floating";
             "Mod+F" = once "window-toggle-fullscreen";
             "Mod+M" = once "window-toggle-maximize";
-            "Mod+O" = once "spawn ${cmd-pop-out}";
+            "Mod+O" = once "overview-toggle";
             "Mod+Shift+V" = once "window-focus-switch-floating";
 
             # Focus ---------------------------------------------------------------

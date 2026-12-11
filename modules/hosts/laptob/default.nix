@@ -26,25 +26,40 @@ in
           bindIp = wgIp;
         };
 
-        umbriel.outputs = {
-          eDP-1 = {
-            mode = "2880x1920@120";
-            position = [
-              962
-              1728
-            ];
-            scale = 1.5;
+        umbriel = {
+          lidOutput = "eDP-1";
+
+          # Mode, position and scale come from kanshi (displayProfiles)
+          outputs = {
+            eDP-1 = { };
+            # By identity, so its workspaces follow it to any port
+            "Dell Inc. AW3926QW 5WCR7K4" = {
+              # Ultrawide: new columns start at 2/3 of the width
+              layout.scrolling.default_extent_fraction = 0.667;
+            };
           };
-          DP-1 = {
-            mode = "5120x2160@144";
-            position = [
-              0
-              0
-            ];
-            scale = 1.25;
-            # Ultrawide: new columns start at 2/3 of the width
-            layout.scrolling.default_extent_fraction = 0.667;
-          };
+
+          displayProfiles =
+            let
+              panel = position: {
+                criteria = "eDP-1";
+                mode = "2880x1920@120Hz";
+                inherit position;
+                scale = 1.5;
+              };
+            in
+            {
+              laptop = [ (panel "0,0") ];
+              desk = [
+                {
+                  criteria = "Dell Inc. AW3926QW 5WCR7K4";
+                  mode = "5120x2160@164.991Hz";
+                  position = "0,0";
+                  scale = 1.25;
+                }
+                (panel "962,1728")
+              ];
+            };
         };
 
       };
@@ -53,7 +68,6 @@ in
         workstation
         laptop
         secure-boot
-        umbriel
       ];
 
       # Framework-specific fix for the Goodix fingerprint reader which comes back

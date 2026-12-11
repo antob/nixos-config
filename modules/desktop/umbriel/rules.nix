@@ -63,7 +63,7 @@
             }
             // floating 1100 700
           )
-          ({ match.app_id = "(TUI.float.lg|X64)"; } // floating 1100 700)
+          ({ match.app_id = "(TUI.float.lg|X64|wdisplays)"; } // floating 1100 700)
           ({ match.app_id = "TUI.float.xl"; } // floating 1600 950)
 
           # Noctalia settings

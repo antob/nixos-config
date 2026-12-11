@@ -6,6 +6,7 @@ in
 {
   flake.modules.nixos.umbriel =
     {
+      config,
       lib,
       pkgs,
       ...
@@ -26,25 +27,63 @@ in
       options.antob.umbriel = with types; {
         outputs =
           mkOpt (attrsOf (attrsOf anything)) { }
-            "Per-output settings, written to [output.<name>] in config.toml. Listed outputs hold global numbered workspaces.";
+            "Per-output Umbriel settings, written to [output.<name>] in config.toml (connector or monitor identity). Listed outputs hold global numbered workspaces. Set mode, position and scale in displayProfiles instead.";
+        lockEnabled =
+          mkOpt bool true
+            "Whether Mod + L locks the session. When false it turns the screen off instead.";
+        lidOutput =
+          mkOpt (nullOr str) null
+            "Built-in panel (connector name) removed from the desktop while the laptop lid is closed.";
       };
 
       config = {
-        # Session is started from a TTY other than tty1 with `start-umbriel`.
         programs.umbriel.enable = true;
 
         home-manager.sharedModules = [ homeManager.umbriel ];
 
+        antob.system.env = {
+          # Hint electron apps to use wayland
+          NIXOS_OZONE_WL = "1";
+          QT_QPA_PLATFORMTHEME = "gtk3";
+        };
+
         environment.systemPackages = with pkgs; [
+          sushi
           jq
-          libnotify
+          impala
+          bluetui
+          wiremix
+          pamixer
           wl-clipboard
+          libqalculate
+          libnotify
         ];
+
+        systemd.services."getty@tty1" = mkIf config.antob.user.autoLogin {
+          overrideStrategy = "asDropin";
+          serviceConfig.ExecStart = [
+            ""
+            "@${pkgs.util-linux}/sbin/agetty agetty --login-program ${config.services.getty.loginProgram} --autologin ${config.antob.user.name} --noclear --keep-baud %I 115200,38400,9600 $TERM"
+          ];
+        };
+
+        # start-umbriel re-enters a login shell once to pick up the profile environment;
+        # UMBRIEL_LOGIN_REENTRY marks that shell, so it does not start Umbriel again.
+        environment.loginShellInit = ''
+          if [ -z "''${UMBRIEL_LOGIN_REENTRY:-}" ] && [ -z "''${WAYLAND_DISPLAY:-}" ] && [ "$(tty)" = /dev/tty1 ]; then
+            exec start-umbriel
+          fi
+        '';
       };
     };
 
   flake.modules.homeManager.umbriel =
-    { osConfig, lib, ... }:
+    {
+      config,
+      osConfig,
+      lib,
+      ...
+    }:
     let
       inherit (osConfig.stylix) cursor;
       inherit (osConfig.lib.stylix) colors;
@@ -57,9 +96,41 @@ in
       # Hyprland aspect for why this and not Noctalia's agent.
       services.hyprpolkitagent.enable = true;
 
+      # Theme for hyprtoolkit apps, e.g. the hyprpolkitagent dialog.
+      home.file.".config/hypr/hyprtoolkit.conf".text = ''
+        background = rgba(${colors.base00}ff)
+        base = rgba(${colors.base01}ff)
+        alternate_base = rgba(${colors.base02}ff)
+        text = rgba(${colors.base05}ff)
+        bright_text = rgba(${colors.base00}ff)
+        accent = rgba(${colors.base0D}ff)
+        accent_secondary = rgba(${colors.base0C}ff)
+      '';
+
+      dconf.settings."org/gnome/desktop/interface" = {
+        color-scheme = "prefer-dark";
+        accent-color = "teal";
+        gtk-theme = config.gtk.theme.name;
+        cursor-theme = cursor.name;
+        cursor-size = cursor.size;
+      };
+
       programs.umbriel = {
         enable = true;
         settings = {
+          # Docked, logind ignores the lid, so the panel leaves the desktop and its windows
+          # move to the external monitor. Undocked, the system suspends anyway.
+          events = lib.mkIf (osConfig.antob.umbriel.lidOutput != null) (
+            let
+              umbriel = "${osConfig.programs.umbriel.package}/bin/umbriel";
+              output = osConfig.antob.umbriel.lidOutput;
+            in
+            {
+              lid_close = "${umbriel} msg output-disable ${output}";
+              lid_open = "${umbriel} msg output-enable ${output}";
+            }
+          );
+
           general = {
             autostart = [ "noctalia" ];
             show_cheatsheet = false;

@@ -25,7 +25,7 @@ in
         llm-agents
         networkd-vpn
         systemd-networking
-        hyprland
+        umbriel
         keyring
         tailscale
         neovim
