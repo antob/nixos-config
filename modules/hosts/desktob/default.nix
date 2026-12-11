@@ -26,7 +26,7 @@ in
 
         alacritty.fontSize = 14;
 
-        umbriel.lockEnabled = false;
+        hyprland.lockEnabled = false;
 
         kitty.fontSize = 14;
 

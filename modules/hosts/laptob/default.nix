@@ -7,6 +7,7 @@ in
     {
       lib,
       config,
+      options,
       pkgs,
       ...
     }:
@@ -25,7 +26,9 @@ in
         clipperd = {
           bindIp = wgIp;
         };
-
+      }
+      # Only while a profile imports the umbriel aspect
+      // optionalAttrs (options.antob ? umbriel) {
         umbriel = {
           lidOutput = "eDP-1";
 
@@ -61,7 +64,6 @@ in
               ];
             };
         };
-
       };
 
       imports = with nixos; [
