@@ -26,12 +26,34 @@ in
           bindIp = wgIp;
         };
 
+        umbriel.outputs = {
+          eDP-1 = {
+            mode = "2880x1920@120";
+            position = [
+              962
+              1728
+            ];
+            scale = 1.5;
+          };
+          DP-1 = {
+            mode = "5120x2160@144";
+            position = [
+              0
+              0
+            ];
+            scale = 1.25;
+            # Ultrawide: new columns start at 2/3 of the width
+            layout.scrolling.default_extent_fraction = 0.667;
+          };
+        };
+
       };
 
       imports = with nixos; [
         workstation
         laptop
         secure-boot
+        umbriel
       ];
 
       # Framework-specific fix for the Goodix fingerprint reader which comes back
