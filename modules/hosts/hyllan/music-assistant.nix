@@ -43,7 +43,7 @@
       virtualisation.oci-containers.containers = {
         ytdlp-pot-provider = {
           # https://hub.docker.com/r/brainicism/bgutil-ytdlp-pot-provider/tags
-          image = "docker.io/brainicism/bgutil-ytdlp-pot-provider:1.3.1";
+          image = "docker.io/brainicism/bgutil-ytdlp-pot-provider:latest";
           autoStart = true;
           extraOptions = [
             "--network=host"
