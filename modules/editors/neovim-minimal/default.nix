@@ -4,7 +4,7 @@ let
 in
 {
   # Small stock-nixpkgs Neovim for shells, servers, ISOs and Raspberry Pis. Workstations
-  # import `neovim` (native nightly config) instead, which makes this a no-op.
+  # import `neovim` (native config) instead, which makes this a no-op.
   flake.modules.nixos.neovim-minimal =
     { config, lib, ... }:
     {

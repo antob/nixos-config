@@ -1,6 +1,5 @@
-{ inputs, ... }:
 {
-  # Neovim nightly with a hand-written config using vim.pack (~/Projects/nvim-config),
+  # Neovim with a hand-written config using vim.pack (~/Projects/nvim-config),
   # for workstations. Other hosts use neovim-minimal. Notes: docs/neovim-native-config.md
   flake.modules.nixos.neovim =
     {
@@ -13,8 +12,6 @@
       user = config.antob.user.name;
       inherit (config.antob.user) group;
       userHome = "/home/${user}";
-
-      neovim-nightly = inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
       # Parsers and queries come from the same nixpkgs nvim-treesitter, so they match.
       treesitter = pkgs.vimPlugins.nvim-treesitter.withPlugins (
@@ -107,7 +104,7 @@
         ln -s ${pkgs.typescript}/bin/tsc $out/bin/tsgo
       '';
 
-      wrapped = pkgs.wrapNeovimUnstable neovim-nightly {
+      wrapped = pkgs.wrapNeovimUnstable pkgs.neovim-unwrapped {
         wrapRc = false;
         plugins = [
           treesitter

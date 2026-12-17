@@ -14,8 +14,8 @@ Last updated 2026-12-03.
 
 ## Decisions
 
-- **A1** Neovim 0.13 from the `neovim-nightly-overlay` flake input, using
-  `packages.${system}.default` (not the overlay).
+- **A1** Neovim 0.13 from nixpkgs (`neovim-unwrapped`). The nightly overlay input was
+  removed once 0.13 reached nixpkgs.
 - **B1** Hybrid. vim.pack owns pure Lua plugins, `nvim-pack-lock.json` committed in the
   config repo. Nix owns everything that is a binary or needs a build step: nvim, LSP
   servers, formatters, linters, CLI tools, treesitter parsers + queries, and plugins with
@@ -115,8 +115,6 @@ toml tsx typescript vim vimdoc xml yaml.
   (`grn`, `gra`, `grr`, `gri`, `grt`, `gO`, `K`).
 - nvim-treesitter: archived 2026-04-03, resurrected upstream (main). nixpkgs
   `vimPlugins.nvim-treesitter` is `0.10.0-unstable-2026-11-18` with `withPlugins`.
-- `neovim-nightly-overlay`: daily updates, README advises `packages.default` over the
-  overlay (tree-sitter vendor hash mismatches). Cache: nix-community cachix.
 
 ## Target plugin set
 
@@ -442,10 +440,9 @@ Reference config built on vim.pack: nvim-mini/MiniMax.
 
 ## Phases
 
-1. **Nix** (done, this repo). `neovim-nightly-overlay` input in `flake.nix` (no
-   nixpkgs follows). `neovim-native` aspect in `modules/editors/neovim-native.nix`,
+1. **Nix** (done, this repo). `neovim-native` aspect in `modules/editors/neovim-native.nix`,
    imported by the `workstation` profile:
-   - `wrapNeovimUnstable` over the nightly with `wrapRc = false`, Nix plugins
+   - `wrapNeovimUnstable` over `pkgs.neovim-unwrapped` with `wrapRc = false`, Nix plugins
      (`nvim-treesitter.withPlugins` with 40 grammars, `blink-cmp`) on the packpath,
      `NVIM_APPNAME=nvim-native`, LSP/tools suffixed to PATH (devshells win).
    - Installed as `nvn` (symlink to the wrapper), so `nvim` stays LazyVim on 0.12.
