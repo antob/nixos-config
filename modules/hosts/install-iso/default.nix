@@ -13,7 +13,6 @@ in
           iso
           audio
           printing
-          vscode
           firefox
           gnome
         ];

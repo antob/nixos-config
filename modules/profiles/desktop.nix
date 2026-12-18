@@ -22,7 +22,6 @@ in
         printing
         syncthing
         virt-manager
-        vscode
         firefox
         chromium
         udisks2
@@ -41,6 +40,11 @@ in
         };
 
         systemd = {
+          # dconf load during boot-time activation makes gvfs fall back to creating ~/.gvfs
+          services."home-manager-${config.antob.user.name}".postStart = ''
+            rmdir "${config.users.users.${config.antob.user.name}.home}/.gvfs" 2>/dev/null || true
+          '';
+
           # NFS shares
           mounts = [
             {
