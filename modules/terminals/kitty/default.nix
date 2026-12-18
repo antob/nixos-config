@@ -43,7 +43,7 @@ in
         (
           let
             baseConfig = /* kitty */ ''
-              font_family Openmono Nerd
+              font_family Jetbrains Mono
               font_size ${toString cfg.fontSize}
 
               shell_integration no-rc

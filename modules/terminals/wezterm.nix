@@ -5,7 +5,7 @@ let
 in
 {
   flake.modules.nixos.wezterm =
-    { config, lib, ... }:
+    { lib, ... }:
 
     with lib;
     {
@@ -53,7 +53,7 @@ in
           local act = wezterm.action
 
           -- General settings
-          config.font = wezterm.font("Openmoni Nerd")
+          config.font = wezterm.font("Jetbrains Mono Nerd")
           config.font_size = tonumber("${toString cfg.fontSize}")
           config.window_decorations = "NONE"
           config.window_padding = {

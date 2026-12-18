@@ -53,7 +53,7 @@ in
 
           font = {
             normal = {
-              family = "Openmono Nerd";
+              family = "Jetbrains Mono Nerd";
               style = "Regular";
             };
             size = cfg.fontSize;

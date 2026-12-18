@@ -18,7 +18,7 @@ in
     };
 
   flake.modules.homeManager.ghostty =
-    { osConfig, lib, ... }:
+    { osConfig, ... }:
     let
       cfg = osConfig.antob.ghostty;
       inherit (osConfig.lib.stylix) colors;
@@ -37,7 +37,7 @@ in
         clearDefaultKeybinds = true;
 
         settings = {
-          font-family = "Openmono Nerd";
+          font-family = "Jetbrains Mono Nerd";
           font-size = cfg.fontSize;
           cursor-style = "bar";
           cursor-style-blink = false;

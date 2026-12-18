@@ -147,7 +147,7 @@ in
             }
 
             * {
-                font: "Openmono Nerd 14";
+                font: "Jetbrains Mono Nerd 14";
             }
 
             * {
