@@ -131,6 +131,9 @@
       config = {
         environment.systemPackages = [ config.antob.neovim.package ];
 
+        # Keeps copilot-language-server from creating ~/.copilot.
+        environment.sessionVariables.COPILOT_HOME = "$HOME/.local/state/copilot";
+
         antob.persistence.home.directories = [
           ".local/share/nvim"
           ".local/state/nvim"
