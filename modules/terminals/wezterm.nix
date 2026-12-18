@@ -53,7 +53,7 @@ in
           local act = wezterm.action
 
           -- General settings
-          config.font = wezterm.font("Hack Nerd Font")
+          config.font = wezterm.font("Openmoni Nerd")
           config.font_size = tonumber("${toString cfg.fontSize}")
           config.window_decorations = "NONE"
           config.window_padding = {

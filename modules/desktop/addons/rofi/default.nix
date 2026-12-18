@@ -6,7 +6,6 @@ in
 {
   flake.modules.nixos.rofi =
     {
-      config,
       lib,
       pkgs,
       ...
@@ -148,7 +147,7 @@ in
             }
 
             * {
-                font: "Hack Nerd Font 14";
+                font: "Openmono Nerd 14";
             }
 
             * {

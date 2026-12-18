@@ -20,7 +20,6 @@ in
   flake.modules.homeManager.alacritty =
     {
       osConfig,
-      lib,
       pkgs,
       ...
     }:
@@ -54,7 +53,7 @@ in
 
           font = {
             normal = {
-              family = "Hack Nerd Font";
+              family = "Openmono Nerd";
               style = "Regular";
             };
             size = cfg.fontSize;

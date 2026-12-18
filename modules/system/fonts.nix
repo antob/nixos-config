@@ -66,6 +66,7 @@ in
           roboto-mono
           monaspace
           jetbrains-mono
+          openmono-nerd
         ]
         ++ cfg.fonts;
     };

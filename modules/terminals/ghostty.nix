@@ -37,7 +37,7 @@ in
         clearDefaultKeybinds = true;
 
         settings = {
-          font-family = "Hack Nerd Font";
+          font-family = "Openmono Nerd";
           font-size = cfg.fontSize;
           cursor-style = "bar";
           cursor-style-blink = false;
