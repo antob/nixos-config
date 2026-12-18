@@ -28,7 +28,12 @@ in
     };
 
   flake.modules.homeManager.atuin =
-    { osConfig, lib, ... }:
+    {
+      config,
+      osConfig,
+      lib,
+      ...
+    }:
     let
       cfg = osConfig.antob.atuin;
     in
@@ -49,6 +54,7 @@ in
           show_tabs = false;
           prefers_reduced_motion = true;
           enter_accept = false;
+          logs.dir = "${config.xdg.stateHome}/atuin/logs";
         };
       };
     };

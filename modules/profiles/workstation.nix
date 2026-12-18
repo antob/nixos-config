@@ -56,14 +56,10 @@ in
         persistence = {
           home.directories = [
             ".config/vice"
-            ".RetroDebugger"
-            ".C64Debugger"
+            ".config/RetroDebugger"
             # ".nuget"
             # ".microsoft"
             # ".dotnet"
-          ];
-          safe.home.directories = [
-            ".aws"
           ];
         };
       };
