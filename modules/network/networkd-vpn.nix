@@ -83,6 +83,10 @@
             label = "Proton VPN (US/New York)";
             unitName = "wg-quick-protonvpn1";
           };
+          peppevpn = {
+            label = "Peppe VPN";
+            unitName = "wg-quick-peppevpn";
+          };
         };
 
         networking.wg-quick.interfaces = {
@@ -124,9 +128,24 @@
               }
             ];
           };
+          peppevpn = {
+            autostart = false;
+            address = [ "10.77.0.3/32" ];
+            privateKeyFile = secrets.peppevpn_private_key.path;
+
+            peers = [
+              {
+                publicKey = "KVwrx2YsBSIJ6sjQ3j63ry6Xmc7S9EBKJga8U12CEic=";
+                allowedIPs = [ "10.77.0.1/32" ];
+                endpoint = "213.238.195.248:51820";
+                persistentKeepalive = 25;
+              }
+            ];
+          };
         };
 
         sops.secrets = {
+          peppevpn_private_key = { };
           protonvpn0_private_key = { };
           protonvpn1_private_key = { };
         };
