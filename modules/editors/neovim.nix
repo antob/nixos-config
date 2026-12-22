@@ -90,6 +90,7 @@
         stylua
 
         # CLI tools
+        deno # peek.nvim
         fd
         git
         lazygit
