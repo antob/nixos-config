@@ -122,6 +122,13 @@
           tag = "+floating-window-xl",
         })
 
+        -- Peek markdown preview opens at a third of the width
+        hl.window_rule({
+          name = "peek-preview",
+          match = { class = "^chrome-peek\\.localhost.*" },
+          scrolling_width = 0.333,
+        })
+
         -- Noctalia settings
         hl.window_rule({
           name = "noctalia-settings",
