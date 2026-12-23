@@ -57,6 +57,8 @@ in
           home.directories = [
             ".config/vice"
             ".config/RetroDebugger"
+            ".config/c64re"
+            ".local/state/c64re"
             # ".nuget"
             # ".microsoft"
             # ".dotnet"
