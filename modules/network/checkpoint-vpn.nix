@@ -16,13 +16,15 @@ in
       imports = [ nixos.networkd-vpn ];
 
       config = {
-        # List the profiles in the dm-networkd-vpn menu. The attribute name must
-        # match `if-name` in the profile, it is used to detect an active tunnel.
-        antob.networkd-vpn.vpns.snx-puzzel = {
-          type = "snx";
-          snxProfile = "Puzzel";
-          label = "Puzzel VPN";
-        };
+        antob.networkd-vpn.vpns = mkAfter [
+          {
+            # Must match `if-name` in the profile.
+            interface = "snx-puzzel";
+            type = "snx";
+            snxProfile = "Puzzel";
+            label = "Puzzel VPN";
+          }
+        ];
 
         home-manager.sharedModules = [ homeManager.checkpoint-vpn ];
 

@@ -47,7 +47,7 @@ in
       mic-cam-usage = lib.getExe (pkgs.callPackage ./_scripts/mic-cam-usage.nix { });
       inherit (osConfig.antob.networkd-vpn) vpns;
       networkd-vpn-test = builtins.concatStringsSep " -o " (
-        builtins.attrValues (builtins.mapAttrs (name: value: "-d /proc/sys/net/ipv4/conf/${name}") vpns)
+        map (vpn: "-d /proc/sys/net/ipv4/conf/${vpn.interface}") vpns
       );
       terminal = "${pkgs.alacritty}/bin/alacritty";
     in

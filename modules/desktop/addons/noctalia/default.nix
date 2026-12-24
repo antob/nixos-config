@@ -37,10 +37,7 @@ in
       };
       # Input for the vpn-status plugin: the VPNs to watch and the menu opened on click.
       vpnStatusConfig = builtins.toJSON {
-        vpns = mapAttrsToList (name: vpn: {
-          interface = name;
-          inherit (vpn) label;
-        }) vpnCfg.vpns;
+        vpns = map (vpn: { inherit (vpn) interface label; }) vpnCfg.vpns;
         menu = getExe (pkgs.callPackage ../../_scripts/dm-networkd-vpn.nix { config = osConfig; });
       };
     in

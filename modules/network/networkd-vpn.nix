@@ -15,8 +15,15 @@
       options.antob.networkd-vpn = with types; {
 
         vpns = mkOption {
-          type = attrsOf (submodule {
+          type = listOf (submodule {
             options = {
+              interface = mkOption {
+                type = str;
+                description = ''
+                  Network interface the VPN creates. Used to detect whether the
+                  VPN is active.
+                '';
+              };
               type = mkOption {
                 type = enum [
                   "systemd"
@@ -44,50 +51,59 @@
               };
             };
           });
-          default = { };
+          default = [ ];
           example = literalExpression ''
-            {
-              "mullvad0" = {
+            [
+              {
+                interface = "mullvad0";
                 unitName = "wg-quick-mullvad0";
                 label = "Mullvad";
-              };
-              "snx-work" = {
+              }
+              {
+                interface = "snx-work";
                 type = "snx";
                 snxProfile = "Work";
                 label = "Work";
-              };
-            };
+              }
+            ]
           '';
           description = ''
-            Declarative specification of vpn interfaces. The attribute name must
-            match the network interface the VPN creates; it is used to detect
-            whether the VPN is active.
+            Declarative specification of vpn interfaces, listed in menus in
+            this order.
           '';
         };
       };
 
       config = {
-        assertions = mapAttrsToList (name: vpn: {
+        assertions = map (vpn: {
           assertion = if vpn.type == "systemd" then vpn.unitName != null else vpn.snxProfile != null;
-          message = "antob.networkd-vpn.vpns.${name}: type `${vpn.type}` requires `${
+          message = "antob.networkd-vpn.vpns: ${vpn.interface}: type `${vpn.type}` requires `${
             if vpn.type == "systemd" then "unitName" else "snxProfile"
           }` to be set.";
         }) cfg.vpns;
 
-        antob.networkd-vpn.vpns = {
-          protonvpn0 = {
+        antob.networkd-vpn.vpns = [
+          {
+            interface = "protonvpn0";
             label = "Proton VPN (Sweden)";
             unitName = "wg-quick-protonvpn0";
-          };
-          protonvpn1 = {
+          }
+          {
+            interface = "protonvpn1";
             label = "Proton VPN (US/New York)";
             unitName = "wg-quick-protonvpn1";
-          };
-          peppevpn = {
+          }
+          {
+            interface = "peppevpn";
             label = "Peppe VPN";
             unitName = "wg-quick-peppevpn";
-          };
-        };
+          }
+          {
+            interface = "jonasvpn";
+            label = "Jonas VPN";
+            unitName = "wg-quick-jonasvpn";
+          }
+        ];
 
         networking.wg-quick.interfaces = {
           protonvpn0 = {
@@ -142,9 +158,24 @@
               }
             ];
           };
+          jonasvpn = {
+            autostart = false;
+            address = [ "10.78.0.2/32" ];
+            privateKeyFile = secrets.jonasvpn_private_key.path;
+
+            peers = [
+              {
+                publicKey = "8y2HvW876ffHJcsL1+0Npq7wRlTmZzu23YVBn5kQcHo=";
+                allowedIPs = [ "192.168.5.0/24" ];
+                endpoint = "37.123.189.53:51820";
+                persistentKeepalive = 25;
+              }
+            ];
+          };
         };
 
         sops.secrets = {
+          jonasvpn_private_key = { };
           peppevpn_private_key = { };
           protonvpn0_private_key = { };
           protonvpn1_private_key = { };

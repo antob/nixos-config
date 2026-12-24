@@ -19,18 +19,10 @@ let
   vpnCases =
     action:
     builtins.concatStringsSep "\n" (
-      builtins.attrValues (
-        builtins.mapAttrs (
-          name: value: "      ${lib.escapeShellArg value.label}) ${vpnCommand action value} ;;"
-        ) vpns
-      )
+      map (vpn: "      ${lib.escapeShellArg vpn.label}) ${vpnCommand action vpn} ;;") vpns
     );
-  labelsStr = builtins.concatStringsSep "\n" (
-    builtins.attrValues (builtins.mapAttrs (name: value: value.label) vpns)
-  );
-  ifAndLabelsStr = builtins.concatStringsSep " " (
-    builtins.attrValues (builtins.mapAttrs (name: value: "'${name}|${value.label}'") vpns)
-  );
+  labelsStr = builtins.concatStringsSep "\n" (map (vpn: vpn.label) vpns);
+  ifAndLabelsStr = builtins.concatStringsSep " " (map (vpn: "'${vpn.interface}|${vpn.label}'") vpns);
 in
 pkgs.writeShellScriptBin "dm-networkd-vpn" ''
   # Script name: dm-networkd-vpn
