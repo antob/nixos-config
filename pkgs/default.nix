@@ -15,4 +15,5 @@
   iroh-lan = pkgs.callPackage ./iroh-lan { };
   etherwake = pkgs.callPackage ./etherwake { };
   dmenu-antob = pkgs.callPackage ./dmenu-antob { };
+  pi-roam = pkgs.callPackage ./pi-roam { };
 }

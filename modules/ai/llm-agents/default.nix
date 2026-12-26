@@ -175,6 +175,7 @@ in
             (makeJailedClaude { })
             llm-pkgs.claude-desktop
             llm-pkgs.workmux
+            pkgs.pi-roam
           ]
           ++ commonPkgs;
 
@@ -194,6 +195,10 @@ in
 
           persistence.home.directories = [
             ".pi"
+            # Pi Roam and pi-env: config, data and logs
+            ".config/pi"
+            ".local/share/pi"
+            ".local/state/pi"
             ".local/share/rtk"
             ".local/share/pr-review"
             ".local/share/pr-review-loop"
