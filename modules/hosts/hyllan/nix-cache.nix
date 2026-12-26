@@ -224,6 +224,7 @@
             git
             nix
             jq
+            gawk
           ];
           serviceConfig = {
             Type = "oneshot";
