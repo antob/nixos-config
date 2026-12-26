@@ -96,7 +96,7 @@ in
           # TODO: renderer crashes (webFrame defineProperty) on electron 43.8.3; revert once fixed
           obsidian
           discord
-          mqtt-explorer
+          prev.mqtt-explorer
           rustdesk-flutter
           vulkan-tools
           acpi

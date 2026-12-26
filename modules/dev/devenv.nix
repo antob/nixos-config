@@ -27,7 +27,8 @@
 
         environment.systemPackages = with pkgs; [
           cachix
-          devenv
+          # TODO: use devenv once its Nix fork builds against libgit2 2.0.
+          prev.devenv
         ];
       };
     };

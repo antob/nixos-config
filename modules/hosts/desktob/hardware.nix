@@ -15,7 +15,20 @@
       ];
 
       boot = {
-        kernelPackages = pkgs.linuxPackages_latest;
+        # TODO: drop once nixpkgs ships xone >= 0.6.1 (0.5.8 does not build on Linux 7.4).
+        kernelPackages = pkgs.linuxPackages_latest.extend (
+          final: prev: {
+            xone = prev.xone.overrideAttrs (old: {
+              version = "0.6.1";
+              src = pkgs.fetchFromGitHub {
+                owner = "dlundqvist";
+                repo = "xone";
+                tag = "v0.6.1";
+                hash = "sha256-fSxR+lW9yH1CElmBn95wKSxJcXIxQgpsTzxrglc09rU=";
+              };
+            });
+          }
+        );
 
         supportedFilesystems = [
           "nfs"

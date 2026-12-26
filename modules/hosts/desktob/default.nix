@@ -53,7 +53,8 @@ in
 
         # Transcribes the ZeroClaw assistant's Telegram voice notes for hyllan.
         whisper-server = {
-          package = pkgs.whisper-cpp-vulkan;
+          # TODO: drop prev once llama-cpp builds with Vulkan without downloading shaderc.
+          package = pkgs.prev.whisper-cpp-vulkan;
           host = "0.0.0.0";
           allowedClients.wg0 = [ "10.64.1.2" ];
           language = "sv";
@@ -66,7 +67,8 @@ in
         };
 
         ollama = {
-          package = pkgs.ollama-vulkan;
+          # TODO: drop prev once ollama-vulkan builds without downloading shaderc.
+          package = pkgs.prev.ollama-vulkan;
           host = "0.0.0.0";
           openFirewallInterfaces = [ "wg0" ];
         };

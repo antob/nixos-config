@@ -24,6 +24,9 @@ in
       config = {
         home-manager.sharedModules = [ homeManager.shell ];
 
+        # TODO: drop once python3.14-doc builds again (missing tools/static/search_scorer.js).
+        documentation.doc.enable = false;
+
         environment = {
           variables = {
             EDITOR = "nvim";

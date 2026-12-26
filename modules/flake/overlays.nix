@@ -30,6 +30,11 @@ in
     prev = final: _: { prev = importChannel inputs.nixpkgs-prev final; };
 
     additions = final: _: import ../../pkgs { pkgs = final; };
+
+    modifications = final: _: {
+      # TODO: drop once hid-parser builds with flit_core 4. Also covers logitech-udev-rules.
+      solaar = final.prev.solaar;
+    };
   };
 
   flake.modules.nixos.overlays = {
