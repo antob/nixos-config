@@ -5,7 +5,6 @@ in
 {
   flake.modules.nixos.keyring =
     {
-      config,
       lib,
       pkgs,
       ...
@@ -29,16 +28,14 @@ in
       };
     };
 
-  flake.modules.homeManager.keyring =
-    { lib, ... }:
-    {
-      services.gnome-keyring = {
-        enable = true;
-        components = [
-          "pkcs11"
-          "secrets"
-        ];
-      };
+  flake.modules.homeManager.keyring = _: {
+    services.gnome-keyring = {
+      enable = true;
+      components = [
+        "pkcs11"
+        "secrets"
+      ];
     };
+  };
 
 }

@@ -96,6 +96,24 @@ up-nix:
 fmt:
     nix fmt
 
+# Lint the nix files. `just lint fix` applies the automatic fixes and formats
+lint mode="":
+    #!/usr/bin/env bash
+    set -u
+    run() { nix run --inputs-from . "nixpkgs#$1" -- "${@:2}"; }
+    check() {
+        local status=0
+        run statix check . || status=1
+        # nixd in nvim does not report unused plain lambda arguments
+        run deadnix --no-lambda-arg --fail . || status=1
+        return $status
+    }
+    case "{{ mode }}" in
+        "") check ;;
+        fix) run deadnix --no-lambda-arg --edit . && run statix fix . && nix fmt && check ;;
+        *) echo "usage: just lint [fix]" >&2; exit 2 ;;
+    esac
+
 # List all generations of the system profile
 history:
     nix profile history --profile /nix/var/nix/profiles/system

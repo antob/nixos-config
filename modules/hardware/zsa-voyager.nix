@@ -1,7 +1,6 @@
 {
   flake.modules.nixos.zsa-voyager =
     {
-      config,
       pkgs,
       lib,
       ...

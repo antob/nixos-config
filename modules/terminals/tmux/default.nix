@@ -6,7 +6,6 @@ in
 {
   flake.modules.nixos.tmux =
     {
-      config,
       lib,
       pkgs,
       ...

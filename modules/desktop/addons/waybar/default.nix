@@ -6,7 +6,6 @@ in
 {
   flake.modules.nixos.waybar =
     {
-      config,
       pkgs,
       lib,
       ...

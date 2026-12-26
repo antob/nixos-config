@@ -4,11 +4,7 @@ let
 in
 {
   flake.modules.nixos.zellij =
-    {
-      config,
-      lib,
-      ...
-    }:
+    _:
 
     {
       config = {

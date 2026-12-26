@@ -4,7 +4,7 @@ let
 in
 {
   flake.modules.nixos.pihole =
-    { lib, config, ... }:
+    { lib, ... }:
 
     with lib;
     {

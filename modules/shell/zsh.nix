@@ -5,7 +5,7 @@ let
 in
 {
   flake.modules.nixos.zsh =
-    { config, lib, ... }:
+    { lib, ... }:
 
     with lib;
     {

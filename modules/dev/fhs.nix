@@ -1,7 +1,6 @@
 {
   flake.modules.nixos.fhs =
     {
-      config,
       pkgs,
       lib,
       ...

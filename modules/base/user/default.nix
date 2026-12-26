@@ -121,7 +121,7 @@ in
     };
 
   flake.modules.homeManager.base =
-    { osConfig, lib, ... }:
+    { osConfig, ... }:
     let
       cfg = osConfig.antob.user;
     in

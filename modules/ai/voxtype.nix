@@ -42,7 +42,7 @@ in
     };
 
   flake.modules.homeManager.voxtype =
-    { osConfig, lib, ... }:
+    { osConfig, ... }:
     let
       cfg = osConfig.antob.voxtype;
     in

@@ -5,7 +5,6 @@ in
 {
   flake.modules.nixos.worktrunk =
     {
-      config,
       lib,
       pkgs,
       ...

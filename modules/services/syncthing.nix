@@ -4,7 +4,7 @@ let
 in
 {
   flake.modules.nixos.syncthing =
-    { config, lib, ... }:
+    _:
 
     {
       config = {
@@ -25,7 +25,7 @@ in
     };
 
   flake.modules.homeManager.syncthing =
-    { lib, pkgs, ... }:
+    { pkgs, ... }:
     {
       services.syncthing = {
         enable = true;

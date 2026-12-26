@@ -4,7 +4,7 @@ let
 in
 {
   flake.modules.nixos.starship =
-    { lib, ... }:
+    _:
 
     {
       home-manager.sharedModules = [ homeManager.starship ];

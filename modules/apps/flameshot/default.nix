@@ -5,9 +5,7 @@ in
 {
   flake.modules.nixos.flameshot =
     {
-      config,
       pkgs,
-      lib,
       ...
     }:
 
@@ -24,7 +22,7 @@ in
     };
 
   flake.modules.homeManager.flameshot =
-    { osConfig, lib, ... }:
+    { osConfig, ... }:
     let
       inherit (osConfig.lib.stylix) colors;
     in

@@ -1,7 +1,6 @@
 {
   flake.modules.nixos.sqlit =
     {
-      config,
       lib,
       pkgs,
       ...

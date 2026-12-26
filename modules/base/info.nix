@@ -4,10 +4,7 @@ let
 in
 {
   flake.modules.nixos.base =
-    {
-      lib,
-      ...
-    }:
+    _:
 
     {
       options.antob.info = {

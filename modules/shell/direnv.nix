@@ -1,10 +1,6 @@
 {
   flake.modules.nixos.direnv =
-    {
-      config,
-      lib,
-      ...
-    }:
+    _:
 
     {
       config = {

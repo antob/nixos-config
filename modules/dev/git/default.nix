@@ -83,14 +83,6 @@ in
           ];
     in
     {
-      # Same palette as the Neovim colorscheme (catppuccin-mocha).
-      programs.bat.themes."Catppuccin Mocha" = {
-        src = "${pkgs.catppuccin.override {
-          variant = "mocha";
-          themeList = [ "bat" ];
-        }}/bat";
-        file = "Catppuccin Mocha.tmTheme";
-      };
 
       xdg.configFile."lazygit/config.yml".text = /* yaml */ ''
         gui:
@@ -114,119 +106,132 @@ in
         promptToReturnFromSubprocess: false
       '';
 
-      programs.git = {
-        enable = true;
-        lfs = enabled;
-
-        includes = mapAttrsToList (dir: email: {
-          condition = "gitdir:${dir}";
-          contents.user.email = email;
-        }) cfg.dirEmails;
-
-        signing = {
-          key = cfg.signingKey;
-          format = "openpgp";
-          signByDefault = mkIf config.services.gpg-agent.enable true;
+      programs = {
+        # Same palette as the Neovim colorscheme (catppuccin-mocha).
+        bat.themes."Catppuccin Mocha" = {
+          src = "${
+            pkgs.catppuccin.override {
+              variant = "mocha";
+              themeList = [ "bat" ];
+            }
+          }/bat";
+          file = "Catppuccin Mocha.tmTheme";
         };
 
-        settings = {
-          user = {
-            name = cfg.userName;
-            email = cfg.userEmail;
+        git = {
+          enable = true;
+          lfs = enabled;
+
+          includes = mapAttrsToList (dir: email: {
+            condition = "gitdir:${dir}";
+            contents.user.email = email;
+          }) cfg.dirEmails;
+
+          signing = {
+            key = cfg.signingKey;
+            format = "openpgp";
+            signByDefault = mkIf config.services.gpg-agent.enable true;
           };
 
-          alias.hist = "log --graph --pretty=format:'%Cred%h %cd%Creset |%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=short";
-
-          init = {
-            defaultBranch = "main";
-          };
-          pull = {
-            rebase = true;
-          };
-          push = {
-            autoSetupRemote = true;
-          };
-          core = {
-            whitespace = "trailing-space,space-before-tab";
-            editor = "nvim";
-            excludesfile = "~/.gitexcludes";
-            pager = "delta";
-          };
-          merge = {
-            conflictstyle = "zdiff3";
-          };
-          credential = {
-            helper = "cache";
-          };
-          interactive = {
-            diffFilter = "delta --color-only";
-          };
-          delta = {
-            navigate = true; # use n and N to move between diff sections
-            syntax-theme = "Catppuccin Mocha";
-
-            features = "side-by-side line-numbers decorations";
-            plus-style = "syntax '#${mix "base00" "base0B" 20}'";
-            minus-style = "syntax '#${mix "base00" "base08" 20}'";
-            plus-emph-style = "syntax '#${mix "base00" "base0B" 28}'";
-            minus-emph-style = "syntax '#${mix "base00" "base08" 28}'";
-
-            decorations = {
-              commit-decoration-style = "yellow ul ol";
-              file-style = "yellow";
-              file-decoration-style = "yellow ul";
-              hunk-header-file-style = "yellow";
-              hunk-header-line-number-style = "yellow";
-              hunk-header-decoration-style = "#${colors.base03} ul";
-              file-added-label = "added: ";
-              file-copied-label = "copied: ";
-              file-modified-label = "modified: ";
-              file-removed-label = "removed: ";
-              file-renamed-label = "renamed: ";
+          settings = {
+            user = {
+              name = cfg.userName;
+              email = cfg.userEmail;
             };
 
-            line-numbers = {
-              line-numbers-left-style = "#${colors.base03}";
-              line-numbers-right-style = "#${colors.base03}";
+            alias.hist = "log --graph --pretty=format:'%Cred%h %cd%Creset |%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=short";
+
+            init = {
+              defaultBranch = "main";
+            };
+            pull = {
+              rebase = true;
+            };
+            push = {
+              autoSetupRemote = true;
+            };
+            core = {
+              whitespace = "trailing-space,space-before-tab";
+              editor = "nvim";
+              excludesfile = "~/.gitexcludes";
+              pager = "delta";
+            };
+            merge = {
+              conflictstyle = "zdiff3";
+            };
+            credential = {
+              helper = "cache";
+            };
+            interactive = {
+              diffFilter = "delta --color-only";
+            };
+            delta = {
+              navigate = true; # use n and N to move between diff sections
+              syntax-theme = "Catppuccin Mocha";
+
+              features = "side-by-side line-numbers decorations";
+              plus-style = "syntax '#${mix "base00" "base0B" 20}'";
+              minus-style = "syntax '#${mix "base00" "base08" 20}'";
+              plus-emph-style = "syntax '#${mix "base00" "base0B" 28}'";
+              minus-emph-style = "syntax '#${mix "base00" "base08" 28}'";
+
+              decorations = {
+                commit-decoration-style = "yellow ul ol";
+                file-style = "yellow";
+                file-decoration-style = "yellow ul";
+                hunk-header-file-style = "yellow";
+                hunk-header-line-number-style = "yellow";
+                hunk-header-decoration-style = "#${colors.base03} ul";
+                file-added-label = "added: ";
+                file-copied-label = "copied: ";
+                file-modified-label = "modified: ";
+                file-removed-label = "removed: ";
+                file-renamed-label = "renamed: ";
+              };
+
+              line-numbers = {
+                line-numbers-left-style = "#${colors.base03}";
+                line-numbers-right-style = "#${colors.base03}";
+              };
             };
           };
+
+          attributes = [
+            "*.c     diff=cpp"
+            "*.h     diff=cpp"
+            "*.c++   diff=cpp"
+            "*.h++   diff=cpp"
+            "*.cpp   diff=cpp"
+            "*.hpp   diff=cpp"
+            "*.cc    diff=cpp"
+            "*.hh    diff=cpp"
+            "*.m     diff=objc"
+            "*.mm    diff=objc"
+            "*.cs    diff=csharp"
+            "*.css   diff=css"
+            "*.html  diff=html"
+            "*.xhtml diff=html"
+            "*.ex    diff=elixir"
+            "*.exs   diff=elixir"
+            "*.go    diff=golang"
+            "*.php   diff=php"
+            "*.pl    diff=perl"
+            "*.py    diff=python"
+            "*.md    diff=markdown"
+            "*.rb    diff=ruby"
+            "*.rake  diff=ruby"
+            "*.rs    diff=rust"
+            "*.lisp  diff=lisp"
+            "*.el    diff=lisp"
+          ];
         };
 
-        attributes = [
-          "*.c     diff=cpp"
-          "*.h     diff=cpp"
-          "*.c++   diff=cpp"
-          "*.h++   diff=cpp"
-          "*.cpp   diff=cpp"
-          "*.hpp   diff=cpp"
-          "*.cc    diff=cpp"
-          "*.hh    diff=cpp"
-          "*.m     diff=objc"
-          "*.mm    diff=objc"
-          "*.cs    diff=csharp"
-          "*.css   diff=css"
-          "*.html  diff=html"
-          "*.xhtml diff=html"
-          "*.ex    diff=elixir"
-          "*.exs   diff=elixir"
-          "*.go    diff=golang"
-          "*.php   diff=php"
-          "*.pl    diff=perl"
-          "*.py    diff=python"
-          "*.md    diff=markdown"
-          "*.rb    diff=ruby"
-          "*.rake  diff=ruby"
-          "*.rs    diff=rust"
-          "*.lisp  diff=lisp"
-          "*.el    diff=lisp"
-        ];
+        zsh.initContent = mkIf config.programs.fzf.enable (
+          mkOrder 200 ''
+            source ${pkgs.fzf-git-sh}/share/fzf-git-sh/fzf-git.sh
+          ''
+        );
       };
-
-      programs.zsh.initContent = mkIf config.programs.fzf.enable (
-        mkOrder 200 ''
-          source ${pkgs.fzf-git-sh}/share/fzf-git-sh/fzf-git.sh
-        ''
-      );
 
       home.file = {
         ".gitexcludes".source = ./_files/.gitexcludes;

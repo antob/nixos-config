@@ -5,7 +5,6 @@ in
 {
   flake.modules.nixos.herdr =
     {
-      config,
       lib,
       pkgs,
       ...

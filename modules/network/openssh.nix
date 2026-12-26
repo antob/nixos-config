@@ -100,7 +100,7 @@ in
     };
 
   flake.modules.homeManager.openssh =
-    { osConfig, lib, ... }:
+    { osConfig, ... }:
     {
       programs.ssh = {
         enable = true;

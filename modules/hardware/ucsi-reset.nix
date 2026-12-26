@@ -1,8 +1,6 @@
 {
   flake.modules.nixos.ucsi-reset =
     {
-      config,
-      lib,
       pkgs,
       ...
     }:

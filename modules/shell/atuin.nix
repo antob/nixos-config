@@ -6,7 +6,6 @@ in
 {
   flake.modules.nixos.atuin =
     {
-      config,
       lib,
       ...
     }:
@@ -31,7 +30,6 @@ in
     {
       config,
       osConfig,
-      lib,
       ...
     }:
     let

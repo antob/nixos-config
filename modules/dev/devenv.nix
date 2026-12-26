@@ -1,7 +1,6 @@
 {
   flake.modules.nixos.devenv =
     {
-      config,
       lib,
       pkgs,
       ...

@@ -5,7 +5,6 @@ in
 {
   flake.modules.nixos.pikvm =
     {
-      lib,
       config,
       ...
     }:

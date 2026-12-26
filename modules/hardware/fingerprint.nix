@@ -1,10 +1,6 @@
 {
   flake.modules.nixos.fingerprint =
-    {
-      config,
-      lib,
-      ...
-    }:
+    _:
 
     {
       config = {

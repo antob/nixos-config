@@ -1,7 +1,6 @@
 {
   flake.modules.nixos.nautilus =
     {
-      config,
       lib,
       pkgs,
       ...

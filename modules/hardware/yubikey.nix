@@ -5,7 +5,6 @@ in
 {
   flake.modules.nixos.yubikey =
     {
-      config,
       pkgs,
       lib,
       ...
@@ -36,7 +35,7 @@ in
     };
 
   flake.modules.homeManager.yubikey =
-    { lib, pkgs, ... }:
+    { pkgs, ... }:
     {
       systemd.user.services.yubikey-touch-detector = {
         Unit = {

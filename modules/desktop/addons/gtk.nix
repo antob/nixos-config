@@ -47,7 +47,7 @@ in
     };
 
   flake.modules.homeManager.gtk =
-    { osConfig, lib, ... }:
+    { osConfig, ... }:
     let
       cfg = osConfig.antob.gtk;
       inherit (osConfig.lib.stylix.colors) withHashtag;

@@ -17,15 +17,13 @@ in
       };
     };
 
-  flake.modules.homeManager.lumen =
-    { lib, ... }:
-    {
-      xdg.configFile."lumen/lumen.config.json".text = /* json */ ''
-        {
-          "theme": "one-dark",
-          "provider": "openrouter"
-        }
-      '';
-    };
+  flake.modules.homeManager.lumen = _: {
+    xdg.configFile."lumen/lumen.config.json".text = /* json */ ''
+      {
+        "theme": "one-dark",
+        "provider": "openrouter"
+      }
+    '';
+  };
 
 }

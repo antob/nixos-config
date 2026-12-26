@@ -1,7 +1,6 @@
 {
   flake.modules.nixos.rustup =
     {
-      config,
       lib,
       pkgs,
       ...

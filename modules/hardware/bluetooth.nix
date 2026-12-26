@@ -4,11 +4,7 @@ let
 in
 {
   flake.modules.nixos.bluetooth =
-    {
-      config,
-      lib,
-      ...
-    }:
+    _:
 
     {
       config = {
@@ -35,14 +31,12 @@ in
       };
     };
 
-  flake.modules.homeManager.bluetooth =
-    { lib, ... }:
-    {
-      dconf.settings = {
-        "org/blueman/general" = {
-          plugin-list = [ "!ConnectionNotifier" ];
-        };
+  flake.modules.homeManager.bluetooth = _: {
+    dconf.settings = {
+      "org/blueman/general" = {
+        plugin-list = [ "!ConnectionNotifier" ];
       };
     };
+  };
 
 }

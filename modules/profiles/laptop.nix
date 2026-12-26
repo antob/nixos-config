@@ -5,7 +5,6 @@ in
 {
   flake.modules.nixos.laptop =
     {
-      config,
       lib,
       pkgs,
       ...

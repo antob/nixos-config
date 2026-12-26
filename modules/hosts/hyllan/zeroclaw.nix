@@ -30,14 +30,27 @@
         settings = {
           schema_version = 4;
 
-          # No fallback: the assistant stays private.
-          providers.models.llamacpp.desktob = {
-            uri = "http://10.64.1.6:8080/v1";
-            model = "zeroclaw";
-            api_key = "$LLAMA_API_KEY";
-            timeout_secs = 90;
-            # Guard against runaway generation (one request ran for 5 minutes).
-            max_tokens = 1024;
+          providers = {
+            # No fallback: the assistant stays private.
+            models.llamacpp.desktob = {
+              uri = "http://10.64.1.6:8080/v1";
+              model = "zeroclaw";
+              api_key = "$LLAMA_API_KEY";
+              timeout_secs = 90;
+              # Guard against runaway generation (one request ran for 5 minutes).
+              max_tokens = 1024;
+            };
+
+            tts.openai.home = {
+              uri = "http://127.0.0.1:10210/v1/audio/speech";
+              api_key = "local";
+              voice = "en_GB-jenny_dioco-medium";
+              response_format = "opus";
+            };
+            transcription.local_whisper.desktob = {
+              uri = "http://10.64.1.6:8091/inference";
+              timeout_secs = 60;
+            };
           };
 
           transcription.enabled = true;
@@ -45,16 +58,6 @@
           # Voice replies after a Telegram voice note, through tts-bridge (Piper). The key is unused.
           # Disabled: Telegram does not autoplay voice messages. Set to true to re-enable.
           tts.enabled = false;
-          providers.tts.openai.home = {
-            uri = "http://127.0.0.1:10210/v1/audio/speech";
-            api_key = "local";
-            voice = "en_GB-jenny_dioco-medium";
-            response_format = "opus";
-          };
-          providers.transcription.local_whisper.desktob = {
-            uri = "http://10.64.1.6:8091/inference";
-            timeout_secs = 60;
-          };
 
           agents.assistant = {
             model_provider = "llamacpp.desktob";

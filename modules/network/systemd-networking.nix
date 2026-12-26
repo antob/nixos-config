@@ -20,7 +20,10 @@ in
         hostId = mkOpt str "" "The system host ID.";
         enableWireless = mkBoolOpt true "Whether or not to enable wireless support";
         enableWoL = mkBoolOpt false "Whether or not to enable Wake-on-LAN on eth0";
-        routingDomains = mkOpt (listOf str) [ "~lan" "~antob.net" ] "Routing domains sent to the DNS server of the local links.";
+        routingDomains = mkOpt (listOf str) [
+          "~lan"
+          "~antob.net"
+        ] "Routing domains sent to the DNS server of the local links.";
         staticIp = {
           enable = mkBoolOpt false "Whether or not to configure static IP on eth0";
           address = mkOpt str "" "Static IP address";

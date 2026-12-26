@@ -164,7 +164,7 @@ in
     };
 
   flake.modules.homeManager.gaming =
-    { lib, pkgs, ... }:
+    { pkgs, ... }:
     {
       xdg = {
         configFile."MangoHud/MangoHud.conf".text = ''

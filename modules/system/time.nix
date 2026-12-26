@@ -1,10 +1,6 @@
 {
   flake.modules.nixos.time =
-    {
-      config,
-      lib,
-      ...
-    }:
+    _:
 
     {
       config = {

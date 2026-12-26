@@ -4,11 +4,7 @@ let
 in
 {
   flake.modules.nixos.virt-manager =
-    {
-      config,
-      lib,
-      ...
-    }:
+    _:
 
     {
       config = {
@@ -20,15 +16,13 @@ in
       };
     };
 
-  flake.modules.homeManager.virt-manager =
-    { lib, ... }:
-    {
-      dconf.settings = {
-        "org/virt-manager/virt-manager/connections" = {
-          autoconnect = [ "qemu:///system" ];
-          uris = [ "qemu:///system" ];
-        };
+  flake.modules.homeManager.virt-manager = _: {
+    dconf.settings = {
+      "org/virt-manager/virt-manager/connections" = {
+        autoconnect = [ "qemu:///system" ];
+        uris = [ "qemu:///system" ];
       };
     };
+  };
 
 }

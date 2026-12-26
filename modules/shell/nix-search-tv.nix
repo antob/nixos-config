@@ -5,8 +5,6 @@ in
 {
   flake.modules.nixos.nix-search-tv =
     {
-      config,
-      lib,
       ...
     }:
 
@@ -22,12 +20,10 @@ in
       };
     };
 
-  flake.modules.homeManager.nix-search-tv =
-    { lib, ... }:
-    {
-      programs.nix-search-tv = {
-        enable = true;
-      };
+  flake.modules.homeManager.nix-search-tv = _: {
+    programs.nix-search-tv = {
+      enable = true;
     };
+  };
 
 }

@@ -5,7 +5,6 @@ in
 {
   flake.modules.nixos.base =
     {
-      config,
       lib,
       ...
     }:

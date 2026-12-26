@@ -1,10 +1,6 @@
 {
   flake.modules.nixos.udisks2 =
-    {
-      config,
-      lib,
-      ...
-    }:
+    _:
 
     {
       config = {

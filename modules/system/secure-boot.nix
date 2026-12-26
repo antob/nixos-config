@@ -2,7 +2,6 @@
 {
   flake.modules.nixos.secure-boot =
     {
-      config,
       pkgs,
       lib,
       ...

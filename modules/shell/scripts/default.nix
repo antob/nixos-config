@@ -1,9 +1,7 @@
 {
   flake.modules.nixos.scripts =
     {
-      config,
       pkgs,
-      lib,
       ...
     }:
 

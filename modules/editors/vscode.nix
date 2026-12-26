@@ -5,7 +5,6 @@ in
 {
   flake.modules.nixos.vscode =
     {
-      config,
       pkgs,
       lib,
       ...
@@ -34,7 +33,6 @@ in
 
   flake.modules.homeManager.vscode =
     {
-      osConfig,
       lib,
       pkgs,
       ...

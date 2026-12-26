@@ -5,7 +5,6 @@ in
 {
   flake.modules.nixos.checkpoint-vpn =
     {
-      config,
       pkgs,
       lib,
       ...
@@ -49,25 +48,23 @@ in
       };
     };
 
-  flake.modules.homeManager.checkpoint-vpn =
-    { lib, ... }:
-    {
-      xdg.configFile."snx-rs/puzzel.conf".text = /* bash */ ''
-        profile-name=Puzzel
-        # This is the default profile ID. Generate new ones with `uuidgen`.
-        # The default profile-id is 38703862-805c-441c-922e-ee45eaf2bb5e
-        profile-id=b1c1fb6c-0bf0-44eb-9dde-c56463b3ef27
-        server-name=vpn.puzzel.com
-        login-type=vpn_O365
-        user-name=tobias.lindholm@puzzel.com
-        keychain=true
-        search-domains=prod.local,dev.local,puzzel.com
-        set-routing-domains=true
-        tunnel-type=ipsec
-        if-name=snx-puzzel
-        ike-persist=true
-        ike-lifetime=604800
-      '';
-    };
+  flake.modules.homeManager.checkpoint-vpn = _: {
+    xdg.configFile."snx-rs/puzzel.conf".text = /* bash */ ''
+      profile-name=Puzzel
+      # This is the default profile ID. Generate new ones with `uuidgen`.
+      # The default profile-id is 38703862-805c-441c-922e-ee45eaf2bb5e
+      profile-id=b1c1fb6c-0bf0-44eb-9dde-c56463b3ef27
+      server-name=vpn.puzzel.com
+      login-type=vpn_O365
+      user-name=tobias.lindholm@puzzel.com
+      keychain=true
+      search-domains=prod.local,dev.local,puzzel.com
+      set-routing-domains=true
+      tunnel-type=ipsec
+      if-name=snx-puzzel
+      ike-persist=true
+      ike-lifetime=604800
+    '';
+  };
 
 }

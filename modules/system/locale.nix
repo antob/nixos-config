@@ -1,7 +1,6 @@
 {
   flake.modules.nixos.locale =
     {
-      config,
       lib,
       ...
     }:

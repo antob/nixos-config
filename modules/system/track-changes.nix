@@ -1,10 +1,6 @@
 {
   flake.modules.nixos.track-changes =
-    {
-      config,
-      lib,
-      ...
-    }:
+    _:
 
     {
       options.antob.debug.trackChanges = {

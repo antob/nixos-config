@@ -4,7 +4,7 @@ let
 in
 {
   flake.modules.nixos.fzf =
-    { lib, ... }:
+    _:
 
     {
       home-manager.sharedModules = [ homeManager.fzf ];

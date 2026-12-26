@@ -1,7 +1,6 @@
 {
   flake.modules.nixos.webcam =
     {
-      config,
       pkgs,
       lib,
       ...

@@ -47,7 +47,7 @@ in
     };
 
   flake.modules.homeManager.clipperd =
-    { osConfig, lib, ... }:
+    { osConfig, ... }:
     let
       cfg = osConfig.antob.clipperd;
       inherit (osConfig.sops) secrets;

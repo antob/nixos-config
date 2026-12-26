@@ -4,7 +4,7 @@ let
 in
 {
   flake.modules.nixos.yazi =
-    { lib, ... }:
+    _:
 
     {
       home-manager.sharedModules = [ homeManager.yazi ];
@@ -12,7 +12,7 @@ in
     };
 
   flake.modules.homeManager.yazi =
-    { lib, pkgs, ... }:
+    { pkgs, ... }:
     {
       stylix.targets.yazi.enable = true;
 

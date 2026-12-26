@@ -6,7 +6,6 @@ in
 {
   flake.modules.nixos.fonts =
     {
-      config,
       pkgs,
       lib,
       ...

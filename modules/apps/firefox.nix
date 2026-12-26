@@ -4,7 +4,7 @@ let
 in
 {
   flake.modules.nixos.firefox =
-    { config, lib, ... }:
+    _:
 
     {
       config = {
